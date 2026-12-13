@@ -141,7 +141,7 @@ $('file').addEventListener('change', async (e) => {
       await savePdf(d, buf);
       await writeJSON('txt/' + d.id + '.json', paras);
       S.docs.unshift(d); await saveLib(true);
-      $('stat').textContent = `${f.name}: ${pages} páginas, salvo em ${d.where === 'docs' ? 'Documentos/' + pdfPath(d) : 'armazenamento do app'}.`;
+      $('stat').textContent = `${f.name}: ${pages} ${pages === 1 ? "página" : "páginas"}, salvo em ${d.where === 'docs' ? 'Documentos/' + pdfPath(d) : 'armazenamento do app'}.`;
       renderLib(); await openDoc(d);
     } catch (err) {
       console.error(err);
@@ -178,7 +178,7 @@ function renderLib() {
     const pc = d.n ? Math.round(100 * (d.pos || 0) / d.n) : 0;
     return `<div class="item${S.cur && S.cur.id === d.id ? ' cur' : ''}" data-id="${esc(d.id)}">
 <button class="t" data-open="1">${esc(d.title)}</button>
-<div class="m">${d.pages} páginas · ${pc}% ouvido${d.summary ? ' · resumo pronto' : ''}</div>
+<div class="m">${d.pages} ${d.pages === 1 ? "página" : "páginas"} · ${pc}% ouvido${d.summary ? ' · resumo pronto' : ''}</div>
 <div class="pb"><i style="width:${pc}%"></i></div>
 <div class="a"><select data-mv="1" aria-label="Pasta"><option value="">Sem pasta</option>${fs.map((f) => `<option ${f === (d.folder || '') ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select><button data-play="1">Ouvir</button><button class="del" data-del="1">Excluir</button></div></div>`;
   }).join('') : `<p class="empty">${S.docs.length ? 'Nenhum PDF nesta pasta.' : 'Sua biblioteca está vazia. Toque em “Enviar PDF do celular”.'}</p>`;
@@ -257,7 +257,7 @@ function updateItem() {
   const it = document.querySelector(`.item[data-id="${CSS.escape(S.cur.id)}"]`); if (!it) return;
   const pc = Math.round(100 * S.cur.pos / S.cur.n);
   it.querySelector('.pb i').style.width = pc + '%';
-  it.querySelector('.m').textContent = `${S.cur.pages} páginas · ${pc}% ouvido${S.cur.summary ? ' · resumo pronto' : ''}`;
+  it.querySelector('.m').textContent = `${S.cur.pages} ${S.cur.pages === 1 ? "página" : "páginas"} · ${pc}% ouvido${S.cur.summary ? ' · resumo pronto' : ''}`;
 }
 
 /* ---------------- resumo ---------------- */
