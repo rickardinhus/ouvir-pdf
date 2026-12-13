@@ -1,0 +1,24 @@
+{
+  "name": "ouvir-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/clipboard": "8.0.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/share": "8.0.3",
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "vite": "^7.0.0"
+  }
+}
